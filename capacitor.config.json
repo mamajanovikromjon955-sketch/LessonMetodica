@@ -1,0 +1,6 @@
+{
+  "appId": "uz.lessonmetodica.app",
+  "appName": "Lesson Metodica",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

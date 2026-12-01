@@ -1,0 +1,15 @@
+{
+  "name": "lesson-metodica",
+  "version": "1.0.0",
+  "description": "Lesson Metodica: Visual teaching methods and interactive Smart Board games in UZ/RU/EN",
+  "scripts": {
+    "build": "mkdir -p www && cp index.html privacy-policy.html manifest.json sw.js www/ && cp -r css js www/"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}

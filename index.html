@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lesson Metodica — Vizual Metodlar &amp; Smart Board Oʻyinlari</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">🧬</div>
+      <div>
+        <h1 data-i18n="appTitle">Lesson Metodica</h1>
+        <span class="subtitle" data-i18n="appSubtitle">15 soniyada metod oʻrgan va doskada oʻyna!</span>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <button id="fullscreenBtn" class="icon-btn" title="Smart Board Fullscreen">🖥️</button>
+      <button id="soundToggleBtn" class="icon-btn" title="Sound">🔊</button>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="uz">UZ</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <button class="nav-tab active" data-tab="methods">
+      <span>🎨</span> <span data-i18n="tabMethods">Vizual Metodlar</span>
+    </button>
+    <button class="nav-tab" data-tab="smartboard">
+      <span>🎮</span> <span data-i18n="tabSmartBoard">Smart Board Oʻyinlar</span>
+    </button>
+    <button class="nav-tab" data-tab="builder">
+      <span>✍️</span> <span data-i18n="tabBuilder">Savol Tuzish</span>
+    </button>
+    <button class="nav-tab" data-tab="tools">
+      <span>⏱️</span> <span data-i18n="tabTools">Dars Asboblari</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: VISUAL METHODS -->
+    <section id="tab-methods" class="tab-panel active">
+      <div class="filter-bar">
+        <input type="text" id="methodSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Metod nomini izlang..." />
+        <select id="subjectFilter">
+          <option value="all" data-i18n="subjAll">Barcha fanlar</option>
+          <option value="biology" data-i18n="subjBiology">Biologiya</option>
+          <option value="physics" data-i18n="subjPhysics">Fizika</option>
+          <option value="geography" data-i18n="subjGeography">Geografiya</option>
+          <option value="math" data-i18n="subjMath">Matematika / Algebra / Geometriya</option>
+          <option value="history" data-i18n="subjHistory">Tarix</option>
+          <option value="lang_lit" data-i18n="subjLangLit">Ona tili va Adabiyot</option>
+          <option value="primary" data-i18n="subjPrimary">Boshlangʻich (Oʻqish &amp; Mat.)</option>
+        </select>
+        <select id="stageFilter">
+          <option value="all" data-i18n="stageAll">Dars bosqichi: Barchasi</option>
+          <option value="warmup" data-i18n="stageWarmup">Aqliy hujum (5 daq)</option>
+          <option value="main" data-i18n="stageMain">Yangi mavzu / Mustahkamlash</option>
+          <option value="active" data-i18n="stageActive">Harakatli / Kulgili tanaffus</option>
+        </select>
+      </div>
+
+      <div id="methodsGrid" class="methods-grid"></div>
+    </section>
+
+    <!-- TAB 2: SMART BOARD INTERACTIVE GAMES -->
+    <section id="tab-smartboard" class="tab-panel">
+      <div class="game-selector-cards" id="gameMenu">
+        <div class="game-card featured" data-game="frog">
+          <div class="game-icon">🐸</div>
+          <h3 data-i18n="gameFrogTitle">Baqalar Poygasi (2 yoki 3 guruh)</h3>
+          <p data-i18n="gameFrogDesc">Toʻgʻri javobda baqa nilufar bargiga sakraydi, xatoda «shalop» etib suvga tushadi! Barcha fanlar va shaxsiy savollar uchun.</p>
+          <span class="badge">Universal • 2–3 Jamoa</span>
+        </div>
+
+        <div class="game-card bio-sig" data-game="dna">
+          <div class="game-icon">🧬</div>
+          <h3 data-i18n="gameDnaTitle">DNK Zanjiri Ustasi</h3>
+          <p data-i18n="gameDnaDesc">Komplementarlik (A=T, G≡C) asosida 2-ipni yigʻing va vodorod bogʻlarini toping. Xato qilsangiz «Mutatsiya!» signali chaladi.</p>
+          <span class="badge bio">Biologlar Maxsus • 2 Jamoa</span>
+        </div>
+
+        <div class="game-card bio-sig" data-game="protein">
+          <div class="game-icon">🧪</div>
+          <h3 data-i18n="gameProteinTitle">Ribosoma Konveyeri: Oqsil Biosintezi</h3>
+          <p data-i18n="gameProteinDesc">i-RNK kodonlariga (AUG dan stop-kodongacha) mos t-RNK antikodonlarini ulab funksional oqsil yigʻing!</p>
+          <span class="badge bio">Biologlar Maxsus • 2 Jamoa</span>
+        </div>
+      </div>
+
+      <!-- ACTIVE GAME ARENA -->
+      <div id="gameArena" class="game-arena hidden">
+        <div class="arena-header">
+          <button id="backToGamesBtn" class="btn-secondary">⬅ <span data-i18n="backBtn">Orqaga</span></button>
+          <h2 id="activeGameTitle">Oʻyin</h2>
+          <div id="arenaControls" class="arena-controls"></div>
+        </div>
+        <div id="arenaBody" class="arena-body"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TEACHER QUESTION BUILDER -->
+    <section id="tab-builder" class="tab-panel">
+      <div class="builder-layout">
+        <div class="card">
+          <h2 data-i18n="builderTitle">✍️ Oʻqituvchi Savol Konstruktori</h2>
+          <p class="muted" data-i18n="builderHint">Dars mavzusi boʻyicha savollar tuzing va saqlang. Ularni «Baqalar poygasi» oʻyinida darhol ishlatishingiz mumkin.</p>
+          
+          <form id="questionForm" class="q-form">
+            <div class="form-row">
+              <label data-i18n="lblTopic">Toʻplam / Mavzu nomi:</label>
+              <input type="text" id="qTopic" required placeholder="Masalan: 8-sinf Qon aylanish sistemasi" />
+            </div>
+            <div class="form-row">
+              <label data-i18n="lblSubject">Fan:</label>
+              <select id="qSubject">
+                <option value="biology">Biologiya</option>
+                <option value="physics">Fizika</option>
+                <option value="geography">Geografiya</option>
+                <option value="math">Matematika / Algebra / Geometriya</option>
+                <option value="history">Tarix</option>
+                <option value="lang_lit">Ona tili va Adabiyot</option>
+                <option value="primary">Boshlangʻich sinf</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label data-i18n="lblQuestion">Savol matni:</label>
+              <input type="text" id="qText" required placeholder="Savolni kiriting..." />
+            </div>
+            <div class="options-grid">
+              <div>
+                <label>A (<span data-i18n="correctMark">Toʻgʻri javob</span> ✅):</label>
+                <input type="text" id="qOpt0" required placeholder="Toʻgʻri javob" />
+              </div>
+              <div>
+                <label>B (Chalgʻituvchi 1):</label>
+                <input type="text" id="qOpt1" required placeholder="Variant B" />
+              </div>
+              <div>
+                <label>C (Chalgʻituvchi 2):</label>
+                <input type="text" id="qOpt2" required placeholder="Variant C" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" data-i18n="saveQuestionBtn">💾 Savolni Bazaga Saqlash</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="saved-header">
+            <h3 data-i18n="savedSetsTitle">📚 Saqlangan Shaxsiy Savollar</h3>
+            <button id="exportJsonBtn" class="btn-secondary small">⬇️ Eksport</button>
+          </div>
+          <div id="customQuestionsList" class="custom-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CLASSROOM LIVE TOOLS -->
+    <section id="tab-tools" class="tab-panel">
+      <div class="tools-grid">
+        <div class="card tool-card">
+          <h3>⏱️ Dars Taymeri</h3>
+          <div id="timerDisplay" class="big-counter">01:00</div>
+          <div class="btn-group">
+            <button class="btn-secondary timer-preset" data-sec="30">30s</button>
+            <button class="btn-secondary timer-preset" data-sec="60">1m</button>
+            <button class="btn-secondary timer-preset" data-sec="180">3m</button>
+            <button class="btn-secondary timer-preset" data-sec="300">5m</button>
+          </div>
+          <div class="btn-group">
+            <button id="startTimerBtn" class="btn-primary">▶ Boshlash</button>
+            <button id="resetTimerBtn" class="btn-secondary">↺ Tozalash</button>
+          </div>
+        </div>
+
+        <div class="card tool-card">
+          <h3>🎡 Tasodifiy Oʻquvchi (Jurnal boʻyicha)</h3>
+          <div class="form-row inline">
+            <label>Sinfdagi oʻquvchilar soni:</label>
+            <input type="number" id="studentCountInput" value="31" min="2" max="50" />
+          </div>
+          <div id="pickedStudentDisplay" class="big-counter highlight">?</div>
+          <button id="pickStudentBtn" class="btn-primary">🎲 Tasodifiy Raqamni Tanlash</button>
+        </div>
+
+        <div class="card tool-card">
+          <h3>🏆 Jamoalar Tablosi</h3>
+          <div class="scoreboard-teams">
+            <div class="team-box">
+              <input type="text" value="1-Jamoa" class="team-name-input" />
+              <div class="score-val" id="score1">0</div>
+              <div class="btn-group">
+                <button class="btn-primary score-btn" data-team="1" data-delta="10">+10</button>
+                <button class="btn-secondary score-btn" data-team="1" data-delta="-5">-5</button>
+              </div>
+            </div>
+            <div class="team-box">
+              <input type="text" value="2-Jamoa" class="team-name-input" />
+              <div class="score-val" id="score2">0</div>
+              <div class="btn-group">
+                <button class="btn-primary score-btn" data-team="2" data-delta="10">+10</button>
+                <button class="btn-secondary score-btn" data-team="2" data-delta="-5">-5</button>
+              </div>
+            </div>
+            <div class="team-box">
+              <input type="text" value="3-Jamoa" class="team-name-input" />
+              <div class="score-val" id="score3">0</div>
+              <div class="btn-group">
+                <button class="btn-primary score-btn" data-team="3" data-delta="10">+10</button>
+                <button class="btn-secondary score-btn" data-team="3" data-delta="-5">-5</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center; padding:16px; color:#64748b; font-size:0.82rem;">
+    Lesson Metodica v1.0 • 100% Offline • <a href="privacy-policy.html" style="color:#0f766e;">Privacy Policy</a>
+  </footer>
+
+  <!-- METHOD DETAIL MODAL -->
+  <div id="methodModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModalBtn" class="close-modal">✖</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/methods-data.js"></script>
+  <script src="js/questions-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
